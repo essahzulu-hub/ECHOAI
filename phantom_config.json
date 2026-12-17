@@ -1,0 +1,5 @@
+{
+  "sonar_interval_s": 1.5,
+  "ws_port":          8766,
+  "data_dir":         "~/phantom/data"
+}

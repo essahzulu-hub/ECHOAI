@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-mono: 'Space Mono', monospace;
+  --font-sans: 'Syne', sans-serif;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar       { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #1a2d50; border-radius: 4px; }
+
+/* ── Grid scanline overlay ── */
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background-image:
+    repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(0,240,200,.025) 40px),
+    repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(0,240,200,.025) 40px);
+}
+
+/* ── Mic button wave rings ── */
+@keyframes wave {
+  0%   { transform: scale(1);   opacity: .7; }
+  100% { transform: scale(2.4); opacity: 0;  }
+}
+.mic-ring {
+  animation: wave 1.6s ease-out infinite;
+}
+.mic-ring:nth-child(2) { animation-delay: .4s; }
+.mic-ring:nth-child(3) { animation-delay: .8s; }
+
+/* ── Waveform bars ── */
+@keyframes bar {
+  0%, 100% { transform: scaleY(.15); }
+  50%       { transform: scaleY(1);   }
+}
+.wave-bar { transform-origin: bottom; animation: bar 1s ease-in-out infinite; }
+.wave-bar:nth-child(1) { animation-delay: 0s; }
+.wave-bar:nth-child(2) { animation-delay: .1s; }
+.wave-bar:nth-child(3) { animation-delay: .2s; }
+.wave-bar:nth-child(4) { animation-delay: .3s; }
+.wave-bar:nth-child(5) { animation-delay: .2s; }
+.wave-bar:nth-child(6) { animation-delay: .1s; }
+.wave-bar:nth-child(7) { animation-delay: 0s; }
+
+/* ── Glass card ── */
+.glass {
+  background: rgba(13,21,38,.85);
+  backdrop-filter: blur(12px);
+  border: 1px solid #1a2d50;
+}
+
+/* ── Active glow border ── */
+.glow-border {
+  box-shadow: 0 0 0 1px #00f0c8, 0 0 20px rgba(0,240,200,.2);
+}
+
+/* ── Touch target minimum ── */
+.touch { min-height: 44px; min-width: 44px; }

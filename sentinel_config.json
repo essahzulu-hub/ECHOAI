@@ -1,0 +1,32 @@
+{
+  "phantom_ws":          "ws://localhost:8766",
+  "godmode_ws":          "ws://localhost:8765",
+  "echoai_url":          "http://localhost:6400",
+  "sentinel_ws_port":    8767,
+
+  "elevenlabs_api_key":  "",
+  "elevenlabs_voice_id": "",
+
+  "trusted_phone":       "",
+
+  "guardian_enabled":    true,
+  "health_enabled":      true,
+  "emergency_enabled":   true,
+  "narrator_enabled":    true,
+  "predictor_enabled":   true,
+
+  "min_alert_interval_s":          60,
+  "fall_detection_threshold_mg":   800,
+  "heartbeat_trend_days":          7,
+
+  "known_devices": [],
+
+  "_notes": {
+    "elevenlabs_api_key":  "Get at elevenlabs.io → Profile → API Keys",
+    "elevenlabs_voice_id": "Leave blank to auto-select. Get IDs from /api/voices",
+    "trusted_phone":       "Phone number for emergency SMS e.g. +260977123456",
+    "known_devices":       "List of trusted Bluetooth MAC addresses e.g. AA:BB:CC:DD:EE:FF",
+    "fall_detection_threshold_mg": "800mg = strong impact. Lower = more sensitive",
+    "min_alert_interval_s": "Seconds between same-type alerts (avoid spam)"
+  }
+}

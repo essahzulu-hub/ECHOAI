@@ -1,0 +1,31 @@
+{
+  "vosk_model":              "~/voicecontrol/models/vosk-model-small-en-us-0.15",
+  "sample_rate":             16000,
+  "chunk_size":              8000,
+  "wake_word":               "echo",
+  "confidence_threshold":    0.65,
+  "tts_rate":                160,
+  "tts_volume":              0.9,
+
+  "elevenlabs_api_key":      "",
+  "elevenlabs_voice_id":     "",
+  "elevenlabs_model":        "eleven_multilingual_v2",
+  "el_stability":            0.5,
+  "el_similarity":           0.75,
+
+  "ws_host":                 "0.0.0.0",
+  "ws_port":                 8765,
+
+  "confirm_dangerous":       true,
+  "dangerous_keywords":      ["delete","remove","format","wipe","kill","shutdown"],
+  "pin_hash":                "",
+
+  "battery_save_mode":       true,
+  "battery_threshold":       20,
+  "log_level":               "INFO",
+  "max_log_size_mb":         5,
+  "multi_step_timeout_s":    30,
+  "context_memory_size":     10,
+
+  "mqtt_host":               "192.168.1.1"
+}

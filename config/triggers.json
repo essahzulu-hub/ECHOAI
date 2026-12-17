@@ -1,0 +1,101 @@
+[
+  {
+    "name": "Morning Routine",
+    "description": "Every weekday 7-8am when you pick up your phone",
+    "conditions": {
+      "temporal": {
+        "days": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "time_start": "07:00",
+        "time_end": "08:00"
+      },
+      "sensor": {
+        "activity": "still",
+        "in_hand": true
+      }
+    },
+    "actions": [
+      {
+        "action": "battery_status",
+        "delay_s": 0
+      },
+      {
+        "action": "read_notifications",
+        "delay_s": 2
+      }
+    ],
+    "announce": "Good morning. Here's your daily briefing.",
+    "cooldown_s": 3600,
+    "enabled": false,
+    "id": "t_1797503642159",
+    "fired_at": [],
+    "fire_count": 0
+  },
+  {
+    "name": "Low Battery Warning",
+    "description": "When battery drops below 15% and not charging",
+    "conditions": {
+      "sensor": {
+        "battery_lt": 15,
+        "charging": false
+      }
+    },
+    "actions": [
+      {
+        "action": "torch_off",
+        "delay_s": 0
+      },
+      {
+        "action": "wifi_off",
+        "delay_s": 2
+      }
+    ],
+    "announce": "Battery critical. Disabling background services to save power.",
+    "cooldown_s": 600,
+    "enabled": false,
+    "id": "t_1797503642161",
+    "fired_at": [],
+    "fire_count": 0
+  },
+  {
+    "name": "Night Mode",
+    "description": "After 10pm when light goes dark \u2014 reduce activity",
+    "conditions": {
+      "temporal": {
+        "time_start": "22:00",
+        "time_end": "06:00"
+      },
+      "sensor": {
+        "light": "dark"
+      }
+    },
+    "actions": [],
+    "announce": "Night mode activated. Good night.",
+    "cooldown_s": 7200,
+    "enabled": false,
+    "id": "t_1797503642163",
+    "fired_at": [],
+    "fire_count": 0
+  },
+  {
+    "name": "Stress Relief",
+    "description": "When stress index is high for several minutes",
+    "conditions": {
+      "sensor": {
+        "stress_gt": 0.75
+      }
+    },
+    "actions": [],
+    "announce": "Hey. I notice you might be stressed. Take a breath. I'm here.",
+    "cooldown_s": 1800,
+    "enabled": false,
+    "id": "t_1797503642164",
+    "fired_at": [],
+    "fire_count": 0
+  }
+]

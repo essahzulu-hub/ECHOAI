@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: echoai
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      - key: PORT
+        value: 10000
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: RENDER
+        value: true
+    healthCheckPath: /
+    autoDeploy: true
+staticSites:
+  - name: echoai-pwa
+    buildCommand: ''
+    publishPath: public
+    pullRequestPreviewsEnabled: true
